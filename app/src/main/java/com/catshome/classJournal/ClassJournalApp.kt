@@ -1,21 +1,35 @@
 package com.catshome.classJournal
 
 import android.annotation.SuppressLint
+import android.net.Uri
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.core.net.toFile
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import com.catshome.classJournal.backup.FilePickerScreen
+
+import com.catshome.classJournal.backup.restoreDBFromZip
+import com.catshome.classJournal.communs.DialogScreen
 import com.catshome.classJournal.communs.FilterScreen.FilterScreen
 import com.catshome.classJournal.communs.FilterScreen.FilterSetting
 import com.catshome.classJournal.communs.FilterScreen.ScreenEnum
+import com.catshome.classJournal.communs.SnackBarAction
+import com.catshome.classJournal.communs.restartApp
 import com.catshome.classJournal.domain.Pay.Pay
 import com.catshome.classJournal.navigate.DetailsChild
 import com.catshome.classJournal.navigate.DetailsGroup
@@ -24,6 +38,7 @@ import com.catshome.classJournal.navigate.NewLesson
 import com.catshome.classJournal.navigate.OptionFilterList
 import com.catshome.classJournal.navigate.SaveLesson
 import com.catshome.classJournal.navigate.VisitDetails
+import com.catshome.classJournal.resource.R
 import com.catshome.classJournal.screens.ItemScreen
 import com.catshome.classJournal.screens.PayList.newPay.NewPayViewModel
 import com.catshome.classJournal.screens.PayList.PayListScreen
@@ -49,16 +64,23 @@ import kotlin.getValue
 
 internal val localNavHost =
     staticCompositionLocalOf<NavHostController> { error("No default implementation") }
-
-
-
 @SuppressLint("SuspiciousIndentation")
 @Composable
 fun classJournalApp(
     activity: ComponentActivity,
     navController: NavHostController,
-    currentSettings: SettingsBundle
+    currentSettings: SettingsBundle,
+    dbApp: AppDataBase
 ) {
+
+    var showAlertDialog by remember { mutableStateOf(false) }
+    var isCanShowSnackBar by remember { mutableStateOf(false) }
+    val sbHostState = remember { SnackbarHostState() }
+
+
+
+
+
     NavHost(navController, startDestination = ItemScreen.PayListScreen.name) {
         composable<Pay> { backStackEntry ->
             val editPay = backStackEntry.toRoute<Pay>()
@@ -82,9 +104,6 @@ fun classJournalApp(
             SettingsScreen(navController, viewModel)
         }
 
-        composable(route = ItemScreen.FilePickScreen.name) {
-            FilePickerScreen(context)
-        }
 
         composable<OptionFilterList> { backStackEntry ->
             val optionFilterList = backStackEntry.toRoute<OptionFilterList>()

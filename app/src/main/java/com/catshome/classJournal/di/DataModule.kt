@@ -34,70 +34,86 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 class DataModule {
     @Provides
+    @Singleton
     fun provideVisitRepository(room: VisitRoomStorage): VisitRepository{
         return VisitRepositoryImpl(room)
     }
     @Provides
+    @Singleton
     fun providePayRepository(room: RoomPayStorage): PayRepository{
         return PayRepositoryImpl(room)
     }
     @Provides
+    @Singleton
     fun provideSchedulerRepository(room: SchedulerRoomStorage): SchedulerRepository{
         return SchedulerRepositoryImpl(room)
     }
     @Provides
+    @Singleton
     fun provideSchedulerDAO(room: AppDataBase): SchedulerDAO{
         return room.schedulerDAO()
     }
     @Provides
+    @Singleton
     fun provideChildRepository(@ApplicationContext context: Context, room: RoomChildStorage, docChildStorage: DocChildStorage): ChildRepository {
 
         return ChildRepositoryImpl(context,room,docChildStorage)
     }
     @Provides
+    @Singleton
     fun provideGroupRepository(room: RoomGroupStorage): GroupRepository {
         return GroupRepositoryImpl(room)
    }
     @Provides
+    @Singleton
     fun provideChildGroupRepository(childGroupDAO: ChildGroupDAO): ChildGroupRepository {
         return ChildGroupsRepositoryImpl(childGroupDAO)
     }
     @Provides
+    @Singleton
     fun provideVisitDAO(room: AppDataBase): VisitDAO {
         return room.visitDAO()
     }
     @Provides
+    @Singleton
     fun provideChildDAO(room: AppDataBase): ChildDAO{
         return room.childDAO()
     }
 
         @Provides
+        @Singleton
     fun providePayDAO(room: AppDataBase): PayDAO{
         return room.payDAO()
     }
 
     @Provides
+    @Singleton
     fun provideChildGroupDAO(room: AppDataBase): ChildGroupDAO{
         return room.childGroupDAO()
     }
 
     @Provides
+    @Singleton
     fun provideGroupsDAO(room: AppDataBase): GroupsDAO {
         return room.groupsDAO()
     }
 
     @Provides
+    @Singleton
     fun provideChildDocFileDAO(room: AppDataBase): ChildDocFileDAO {
         return room.childDocFileDAO()
     }
     @Provides
+    @Singleton
     fun provideGroup() = Group()
     @Provides
+    @Singleton
     fun provideGroupStorage(dao: GroupsDAO,group: Group): GroupStorage {
        //
          return RoomGroupStorage(dao, group )

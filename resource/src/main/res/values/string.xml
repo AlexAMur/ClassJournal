@@ -4,13 +4,14 @@
     <string name="dark_mode">Темная тема</string>
     <string name="card_example">Пример карточки</string>
 
-    <string name="restore_db_snackbar">Восстановление завершено! Приложение перезагружается!</string>
+    <string name="restore_db_snackbar">Восстановление завершено!\nПриложение перезагружается!</string>
+    <string name="unrestore_db_snackbar">Не удалось восстановить базу!\nПриложение перезагружается!</string>
 
     <string name="backup_db_title">Создать резервную копию</string>
-    <string name="backup_db_message">Резервная копия будет сохранена в </string>
+    <string name="backup_db_message">Резервная копия будет сохранена в загрузки</string>
 
     <string name="restore_db_titele">Восстановление из резервной копии!</string>
-    <string name="restore_db_message">При восстановление из резервной копии текущие данные будут заменены без возможности восстановления и прграмма будет перезагружена.\r\n Вы уверены что хотите продолжить!</string>
+    <string name="restore_db_message">При восстановление из резервной копии текущие данные будут заменены без возможности восстановления и прграмма будет перезагружена.\n Вы уверены что хотите продолжить!</string>
 
     <string name="item_bottom_pay">Оплата</string>
     <string name="item_bottom_visit">Занятие</string>
@@ -31,6 +32,12 @@
     <string name="imenu_settings">Настройки</string>
     <string name="imenu_backup">Выгрузить базу</string>
     <string name="imenu_restore">Загрузить базу</string>
+    <string name="backup_successful">База успешно выгружена в загрузки!</string>
+    <string name="backup_error">Не удалось выгрузить базу!</string>
+
+    <string name="restore_successful">База успешно загружена!</string>
+    <string name="restore_error">Не удалось загрузить базу!</string>
+
 
     <string name="delete_Title">Внимание</string>
 
@@ -71,7 +78,9 @@
     <string name="new_group_dialog_headline">Новая группа</string>
     <string name="new_group_menu_item">Новая группа</string>
     <string name="save_button">Сохранить</string>
+    <string name="recovery_button">Восстановить</string>
     <string name="dir_docs">child_docs</string>
+    <string name="dir_photo">child_photo</string>
 
     <string name="save_successful">Данные успешно сохранены!</string>
 

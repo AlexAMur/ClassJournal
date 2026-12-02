@@ -26,7 +26,7 @@ import com.catshome.classJournal.screens.ItemBottomBar
 @Composable
 fun navigationScaffold(
     navController: NavHostController, bottomItems: List<ItemBottomBar>,
-    context: Context, settingsBundle: SettingsBundle
+    context: Context, settingsBundle: SettingsBundle, dbApp: AppDataBase
 ) {
 
     Scaffold(
@@ -70,7 +70,8 @@ fun navigationScaffold(
         classJournalApp(
             context as ComponentActivity,
             navController,
-            settingsBundle
+            currentSettings = settingsBundle,
+            dbApp = dbApp
         )    //Text(, Modifier.padding(innerPadding))
 
     }

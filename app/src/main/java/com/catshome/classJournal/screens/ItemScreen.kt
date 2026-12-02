@@ -27,7 +27,7 @@ enum class ItemScreen {
     NewGroupScreen,
     FilterScreen,
     SchedulerScreen,
-    FilePickScreen,
+
     SettingScreen,
     NewSchedulerScreen
 }

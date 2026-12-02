@@ -18,6 +18,8 @@ data class AppSettings(
     var beginDateToVisit: String? = null,
     var endDateToVisit: String? = null,
     var sortVisit: SortEnum = SortEnum.Date,
+
+
     )
 enum class ColorMode {
     Light, Dark

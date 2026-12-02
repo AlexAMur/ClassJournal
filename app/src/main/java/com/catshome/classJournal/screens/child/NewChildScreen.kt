@@ -1,9 +1,6 @@
 package com.catshome.classJournal.screens.child
 
 import android.annotation.SuppressLint
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -12,28 +9,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.catshome.classJournal.LocalSettingsEventBus
 import com.catshome.classJournal.communs.SnackBarAction
 import com.catshome.classJournal.context
-import com.catshome.classJournal.domain.communs.DATETIME_FORMAT_RU
-import com.catshome.classJournal.domain.communs.toDateTimeRuString
 import com.catshome.classJournal.localNavHost
 import com.catshome.classJournal.navigate.DetailsChild
 import com.catshome.classJournal.resource.R
 import com.catshome.classJournal.screens.group.ComposeAction
-import kotlinx.datetime.DateTimeUnit
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.minus
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import kotlin.time.Clock
-import kotlin.time.Duration
 
 
 @SuppressLint("SuspiciousIndentation", "UnusedMaterial3ScaffoldPaddingParameter")

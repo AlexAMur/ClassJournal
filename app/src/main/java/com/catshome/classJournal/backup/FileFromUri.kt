@@ -5,7 +5,7 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import java.io.File
 import java.io.FileOutputStream
-
+//тут надо сохранять временный файл
 fun getFileFromUri(context: Context, uri: Uri): File? {
     val returnCursor = context.contentResolver.query(uri, null, null, null, null)
     val nameIndex = returnCursor?.getColumnIndex(OpenableColumns.DISPLAY_NAME)

@@ -1,13 +1,11 @@
 package com.catshome.classJournal.communs.mainMenu
 
 
-import android.util.Log
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.DrawerDefaults
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ModalNavigationDrawer
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -17,67 +15,78 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import com.catshome.classJournal.ClassJournalTheme
-import com.catshome.classJournal.backup.FilePickerScreen
-import com.catshome.classJournal.backup.backUp
 import com.catshome.classJournal.communs.DialogScreen
-import com.catshome.classJournal.communs.FilterScreen.ScreenEnum
-import com.catshome.classJournal.communs.SnackBarAction
 import com.catshome.classJournal.context
-import com.catshome.classJournal.di.AppModule
-import com.catshome.classJournal.di.AppModule_ProvideAppDataBaseFactory.provideAppDataBase
 import com.catshome.classJournal.resource.R
 import com.catshome.classJournal.screens.ItemScreen
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.io.File
 
 @Composable
 fun MainModalNavDrawer(
     padding: PaddingValues,
     navController: NavController,
+    backup:  () -> Unit,
+    recovery_db:  () -> Unit,
     content: @Composable () -> Unit
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val sbHostState = remember { SnackbarHostState() }
+
     val scope = rememberCoroutineScope()
-    var showSnackBar by remember { mutableStateOf(false) }
+
     var showDialog by remember { mutableStateOf(false) }
-    val backupDir =
-        File(context.getExternalFilesDir(null), "ClassJournalBackup") // Путь к бэкапу
-    var showPickerFile by remember { mutableStateOf(false) }
-    if (showPickerFile) {
-        navController.navigate(ItemScreen.FilePickScreen.name)
+    var showRecoveryDialog by remember { mutableStateOf(false) }
+
+
+
+    if (showRecoveryDialog) {
+        LaunchedEffect(Unit) {
+            CoroutineScope(scope.coroutineContext).launch {
+                drawerState.close()
+            }
+        }
+        DialogScreen(
+            title = context.getString(R.string.restore_db_titele),
+            text = "${context.getString(R.string.restore_db_message)}",
+            onConfirm = {
+                showRecoveryDialog = false
+               recovery_db()
+            },
+            onDismiss = {
+                showRecoveryDialog = false
+            },
+            confimText = context.getString(R.string.recovery_button),
+            dissmissText = context.getString(R.string.bottom_cancel),
+        )
+        //navController.navigate(ItemScreen.FilePickScreen.name)
     }
 
     if (showDialog) {
+        LaunchedEffect(Unit) {
+            CoroutineScope(scope.coroutineContext).launch {
+                drawerState.close()
+            }
+        }
 
         DialogScreen(
             title = context.getString(R.string.backup_db_title),
-            text = "${context.getString(R.string.backup_db_message)} ${backupDir}",
+            text = "${context.getString(R.string.backup_db_message)}",
             onConfirm = {
-                showSnackBar = backUp(
-                    dataBase = provideAppDataBase(AppModule(), context),
-                    context = context,
-                    backupDir = backupDir
-                )
-                CoroutineScope(scope.coroutineContext).launch {
-                    drawerState.close()
-                }
                 showDialog = false
+                backup()
             },
             onDismiss = {
+//                CoroutineScope(scope.coroutineContext).launch {
+//                    drawerState.close()
+//                }
+
                 showDialog = false
-                CoroutineScope(scope.coroutineContext).launch {
-                    drawerState.close()
-                }
             },
             confimText = context.getString(R.string.save_button),
             dissmissText = context.getString(R.string.bottom_cancel),
-           )
+        )
     }
     ModalNavigationDrawer(
         drawerContent = {
@@ -100,16 +109,13 @@ fun MainModalNavDrawer(
                     showDialog = true
                 },
                 onClickRestore = {
-                    CoroutineScope(scope.coroutineContext).launch {
-                        drawerState.close()
-                    }
-                    showPickerFile = true
+                    showRecoveryDialog = true
                 }
             )
         },
         modifier = Modifier,
         drawerState = drawerState,
         scrimColor = DrawerDefaults.scrimColor, //ClassJournalTheme.colors.secondaryBackground,
-        content = content
+       content = content
     )
 }

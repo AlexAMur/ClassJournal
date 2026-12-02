@@ -12,6 +12,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
 internal val MIGRATION_2_3 = object : Migration(2, 3) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE child_group DROP CONSTRAINT foreignKeys")
@@ -74,11 +76,11 @@ internal val MIGRATION_9_10 = object : Migration(9, 10) {
 
 @Module
 @InstallIn(SingletonComponent::class)
-class AppModule {
+object AppModule {
     @Provides
+    @Singleton
     fun provideAppDataBase(@ApplicationContext context: Context): AppDataBase {
         return getDatabaseBuilder(context = context).fallbackToDestructiveMigration(dropAllTables = true)
-            .fallbackToDestructiveMigration(dropAllTables = true)
             .addMigrations(MIGRATION_2_3)
             .addMigrations(MIGRATION_3_4)
             .addMigrations(MIGRATION_6_7)
